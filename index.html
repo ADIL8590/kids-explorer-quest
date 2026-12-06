@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Insha's 5th-Grade Explorer Quest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FDF8F0;
+      --card-bg: #FFFFFF;
+      --forest: #1B4332;
+      --forest-light: #2D6A4F;
+      --saffron: #D97706;
+      --saffron-soft: #FEF3C7;
+      --sky: #0284C7;
+      --sky-soft: #E0F2FE;
+      --ink: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --success: #15803D;
+      --success-bg: #DCFCE7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #EAE2D3;
+      color: var(--ink);
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+      height: 100dvh;
+    }
+
+    /* Mobile-First Shell (Centered on Desktop, Full-Screen on Phone) */
+    #app-shell {
+      max-width: 440px;
+      margin: 0 auto;
+      height: 100dvh;
+      background: var(--bg-cream);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 12px 40px rgba(27, 67, 50, 0.16);
+      overflow: hidden;
+    }
+
+    /* Top Header */
+    header {
+      background: var(--forest);
+      color: #FFF;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--saffron);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .brand h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 17px;
+      margin: 0;
+      line-height: 1.1;
+      letter-spacing: 0.2px;
+    }
+
+    .brand span {
+      font-size: 11px;
+      color: #A7F3D0;
+      font-weight: 700;
+      display: block;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .star-pill {
+      background: rgba(255,255,255,0.15);
+      border: 1.5px solid rgba(255,255,255,0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #FDE68A;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.14);
+      color: #FFF;
+      font-size: 17px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    /* Main Scrollable Content Area */
+    main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 16px calc(92px + env(safe-area-inset-bottom));
+      scroll-behavior: smooth;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeUp 0.28s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2.section-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 22px;
+      color: var(--forest);
+      margin: 0 0 6px;
+    }
+
+    p.section-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 16px;
+      line-height: 1.45;
+    }
+
+    /* Card Styling */
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+      border: 2px solid #EFE6D5;
+      box-shadow: 0 4px 12px rgba(30, 41, 59, 0.04);
+    }
+
+    /* Welcome / Wax Seal Envelope */
+    .envelope-box {
+      background: linear-gradient(145deg, #FFFBEB, #FEF3C7);
+      border: 2.5px dashed #F59E0B;
+      border-radius: 24px;
+      padding: 24px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .wax-seal {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #EF4444, #991B1B);
+      color: #FEF3C7;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 30px;
+      border: 4px solid #FCA5A5;
+      margin: 12px auto 16px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(153, 27, 27, 0.35);
+      transition: transform 0.2s ease;
+      animation: pulseSeal 2s infinite;
+    }
+
+    .wax-seal:active {
+      transform: scale(0.92);
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .letter-content {
+      text-align: left;
+      background: #FFF;
+      padding: 18px;
+      border-radius: 16px;
+      border-left: 5px solid var(--saffron);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 50px;
+      border: none;
+      border-radius: 14px;
+      background: var(--forest);
+      color: #FFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 17px;
+      cursor: pointer;
+      margin-top: 14px;
+      box-shadow: 0 4px 0 #0F291E;
+      transition: transform 0.1s;
+    }
+
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #0F291E;
+    }
+
+    /* Story & Interactive Vocabulary */
+    .story-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .story-tag {
+      background: var(--sky-soft);
+      color: var(--sky);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .story-body {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    .vocab-word {
+      background: var(--saffron-soft);
+      color: #B45309;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 8px;
+      border-bottom: 2px solid var(--saffron);
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .vocab-word.solved {
+      background: var(--success-bg);
+      color: var(--success);
+      border-bottom-color: var(--success);
+    }
+
+    .quiz-drawer {
+      margin-top: 14px;
+      padding: 14px;
+      background: #F8FAFC;
+      border-radius: 14px;
+      border: 1.5px solid #CBD5E1;
+    }
+
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      min-height: 46px;
+      padding: 10px 14px;
+      margin-top: 8px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #FFF;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .option-btn.wrong {
+      background: #FEE2E2;
+      border-color: #DC2626;
+      color: #991B1B;
+    }
+
+    /* Science Discovery Lab */
+    .lab-stage {
+      background: linear-gradient(180deg, #BAE6FD 0%, #E0F2FE 65%, #DCFCE7 65%, #86EFAC 100%);
+      border-radius: 16px;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 2px solid #7DD3FC;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 36px;
+      accent-color: var(--saffron);
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    /* Dad's Secret Vault */
+    .vault-card {
+      border: 2px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #FFF;
+      transition: all 0.3s ease;
+    }
+
+    .vault-card.unlocked {
+      border-color: var(--saffron);
+      background: linear-gradient(135deg, #FFFBEB, #FFFFFF);
+    }
+
+    .vault-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .lock-pill {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: var(--muted);
+    }
+
+    .vault-card.unlocked .lock-pill {
+      background: var(--saffron);
+      color: #FFF;
+    }
+
+    .coupon-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--forest);
+      color: #FEF3C7;
+      font-weight: 700;
+      font-size: 14px;
+      text-align: center;
+      border: 2px dashed #FDE68A;
+    }
+
+    /* Bottom Navigation Bar */
+    nav.bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #FFF;
+      border-top: 2px solid #EFE6D5;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px calc(10px + env(safe-area-inset-bottom));
+      z-index: 20;
+    }
+
+    .nav-item {
+      border: none;
+      background: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 12px;
+      gap: 3px;
+    }
+
+    .nav-item .nav-icon {
+      font-size: 20px;
+    }
+
+    .nav-item.active {
+      color: var(--forest);
+      background: #ECFDF5;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div id="app-shell">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">🧭</div>
+        <div>
+          <h1>Insha’s Explorer Quest</h1>
+          <span>Class 5 Adventure Edition</span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <div class="star-pill" id="star-counter">⭐ 0 / 5</div>
+        <button class="icon-btn" id="sound-toggle" title="Toggle Sound">🔊</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- TAB 1: WELCOME LETTER -->
+      <section id="tab-home" class="tab-panel active">
+        <div id="sealed-view" class="envelope-box">
+          <div style="font-size: 13px; font-weight: 800; color: #B45309; text-transform: uppercase; letter-spacing: 1px;">
+            Official Dispatch • For One Explorer Only
+          </div>
+          <h2 class="section-title" style="margin-top: 8px;">To: Insha Aadil</h2>
+          <p class="section-sub">A special pocket app built just for you by Dad to celebrate your big step into <strong>5th Standard</strong>!</p>
+          <button class="wax-seal" id="open-seal-btn" aria-label="Break Wax Seal">IA</button>
+          <div style="font-weight: 800; font-size: 14px; color: var(--forest);">👆 Tap the red seal to open your letter</div>
+        </div>
+
+        <div id="opened-view" style="display: none;">
+          <div class="letter-content">
+            <div style="font-family: 'Fredoka', sans-serif; font-size: 19px; color: var(--forest); margin-bottom: 8px;">
+              Dearest Insha,
+            </div>
+            <p id="dad-welcome-text" style="margin: 0 0 10px;"></p>
+            <p style="margin: 0; font-weight: 800; color: var(--saffron);">— With love, Dad (Aadil)</p>
+          </div>
+
+          <div class="card" style="margin-top: 16px;">
+            <h3 style="font-family: 'Fredoka', sans-serif; margin: 0 0 8px; color: var(--forest);">🗺️ How Your Quest Works</h3>
+            <p style="font-size: 14px; margin: 0 0 8px; line-height: 1.5;">
+              1. <strong>Word Garden:</strong> Tap glowing words inside stories to unlock their secret meanings.<br>
+              2. <strong>Science Lab:</strong> Control mountain rain clouds and sunshine shadows with your finger.<br>
+              3. <strong>Dad’s Vault:</strong> Every star you earn unlocks a secret note and real-life reward!
+            </p>
+            <button class="btn-primary" onclick="switchTab('tab-words')">Start Quest 1: Word Garden →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: WORD-WEAVER'S GARDEN -->
+      <section id="tab-words" class="tab-panel">
+        <h2 class="section-title">🌿 Word-Weaver’s Garden</h2>
+        <p class="section-sub">Tap any <strong>highlighted word</strong> in the stories below to discover its meaning and earn a star!</p>
+        <div id="stories-container"></div>
+      </section>
+
+      <!-- TAB 3: POCKET SCIENCE LAB -->
+      <section id="tab-science" class="tab-panel">
+        <h2 class="section-title">🔬 Pocket Science Lab</h2>
+        <p class="section-sub">Experiment like a real scientist! Move the sliders, observe carefully, and answer the discovery checks.</p>
+
+        <!-- Experiment 1: Mountain Rain Cloud Maker -->
+        <div class="card">
+          <div class="story-header">
+            <strong style="font-family: 'Fredoka', sans-serif; font-size: 17px; color: var(--forest);">1. Mountain Cloud Maker</strong>
+            <span class="story-tag" id="exp1-badge">Experiment A</span>
+          </div>
+          <div class="lab-stage">
+            <svg viewBox="0 0 320 140" width="100%" height="140">
+              <!-- Sun -->
+              <circle cx="42" cy="32" r="18" fill="#FBBF24" />
+              <!-- Mountain -->
+              <polygon points="150,135 235,28 320,135" fill="#475569" />
+              <polygon points="235,28 212,57 226,53 235,62 246,52 258,57" fill="#FFFFFF" />
+              <!-- Valley Lake -->
+              <ellipse cx="75" cy="128" rx="70" ry="12" fill="#0284C7" />
+              <!-- Rising Vapor Arrows -->
+              <g id="vapor-group" opacity="0.2">
+                <text x="55" y="105" font-size="16">♨️</text>
+                <text x="85" y="95" font-size="16">♨️</text>
+              </g>
+              <!-- Cloud -->
+              <g id="cloud-group" transform="translate(85, 38) scale(0.7)">
+                <circle cx="30" cy="25" r="20" fill="#FFFFFF" />
+                <circle cx="52" cy="20" r="24" fill="#FFFFFF" />
+                <circle cx="75" cy="25" r="19" fill="#FFFFFF" />
+              </g>
+              <!-- Raindrops -->
+              <g id="rain-group" opacity="0">
+                <text x="175" y="85" font-size="15">💧</text>
+                <text x="195" y="102" font-size="15">💧</text>
+                <text x="215" y="88" font-size="15">💧</text>
+              </g>
+            </svg>
+            <div id="cloud-readout" style="font-size: 13px; font-weight: 800; color: var(--forest); text-align: center;">
+              Slide to warm the lake water and lift the vapor!
+            </div>
+          </div>
+          <input type="range" id="cloud-slider" min="0" max="100" value="15" />
+          <div class="slider-labels">
+            <span>Cool Lake</span>
+            <span>Rising Vapor</span>
+            <span>Mountain Rain!</span>
+          </div>
+
+          <div class="quiz-drawer" style="margin-top: 12px;">
+            <div style="font-weight: 800; font-size: 14px; color: var(--forest);">
+              🤔 Scientist Question: Why did the cloud turn into rain near the mountain peak?
+            </div>
+            <div id="exp1-options"></div>
+          </div>
+        </div>
+
+        <!-- Experiment 2: Sun & Shadow Explorer -->
+        <div class="card">
+          <div class="story-header">
+            <strong style="font-family: 'Fredoka', sans-serif; font-size: 17px; color: var(--forest);">2. Chinar Tree Shadow Clock</strong>
+            <span class="story-tag" id="exp2-badge">Experiment B</span>
+          </div>
+          <div class="lab-stage" style="background: linear-gradient(180deg, #FEF3C7 0%, #E0F2FE 68%, #BBF7D0 68%, #4ADE80 100%);">
+            <svg viewBox="0 0 320 140" width="100%" height="140">
+              <!-- Moving Sun -->
+              <circle id="moving-sun" cx="45" cy="55" r="18" fill="#F59E0B" />
+              <!-- Dynamic Shadow -->
+              <polygon id="tree-shadow" points="155,112 165,112 275,118 265,122" fill="rgba(15, 23, 42, 0.32)" />
+              <!-- Chinar Tree Trunk & Leaves -->
+              <rect x="155" y="72" width="10" height="40" rx="3" fill="#78350F" />
+              <circle cx="160" cy="56" r="24" fill="#15803D" />
+              <circle cx="144" cy="64" r="16" fill="#166534" />
+              <circle cx="176" cy="64" r="16" fill="#166534" />
+            </svg>
+            <div id="shadow-readout" style="font-size: 13px; font-weight: 800; color: var(--forest); text-align: center;">
+              Time: Morning — Long shadow pointing East!
+            </div>
+          </div>
+          <input type="range" id="sun-slider" min="0" max="100" value="10" />
+          <div class="slider-labels">
+            <span>🌅 Morning</span>
+            <span>☀️ Noon</span>
+            <span>🌇 Evening</span>
+          </div>
+
+          <div class="quiz-drawer" style="margin-top: 12px;">
+            <div style="font-weight: 800; font-size: 14px; color: var(--forest);">
+              🤔 Scientist Question: When is the Chinar tree's shadow the SHORTEST?
+            </div>
+            <div id="exp2-options"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: DAD'S SECRET VAULT -->
+      <section id="tab-vault" class="tab-panel">
+        <h2 class="section-title">🎁 Dad’s Secret Vault</h2>
+        <p class="section-sub">Collect stars in the Word Garden and Science Lab to break open your 5th-Grade Treasure Chests!</p>
+        <div id="vault-container"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="tab-home" onclick="switchTab('tab-home')">
+        <span class="nav-icon">💌</span>
+        <span>Letter</span>
+      </button>
+      <button class="nav-item" data-tab="tab-words" onclick="switchTab('tab-words')">
+        <span class="nav-icon">🌿</span>
+        <span>Words</span>
+      </button>
+      <button class="nav-item" data-tab="tab-science" onclick="switchTab('tab-science')">
+        <span class="nav-icon">🔬</span>
+        <span>Science</span>
+      </button>
+      <button class="nav-item" data-tab="tab-vault" onclick="switchTab('tab-vault')">
+        <span class="nav-icon">🎁</span>
+        <span>Vault</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CUSTOMIZE YOUR PERSONAL GIFT DETAILS RIGHT HERE
+    // =========================================================================
+    const GIFT_CONFIG = {
+      recipientName: "Insha",
+      welcomeLetter:
+        "Watching you step into 5th Standard is one of my proudest moments! You always ask 'Why?' and 'How?' about everything around you—from the clouds over our mountains to the stories in your books. I built this tiny app just for you so you can play, discover new words, and unlock a few real-world surprises from me.",
+      stories: [
+        {
+          id: "w1",
+          tag: "Story 1 • Mountain Stream",
+          textBefore: "Early in the morning, a bright blue kingfisher perched ",
+          word: "patiently",
+          textAfter: " on a willow branch, watching silver ripples dance across the clear mountain stream.",
+          analogy: "Like waiting calmly for a butterfly to land on your finger without rushing.",
+          question: "Which sentence uses 'patiently' the right way?",
+          options: [
+            "She waited patiently for the seeds in her garden to sprout.",
+            "He shouted patiently because he wanted his toy right now."
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "w2",
+          tag: "Story 2 • Autumn Chinar",
+          textBefore: "When the autumn breeze blew through the courtyard, a ",
+          word: "crimson",
+          textAfter: " Chinar leaf drifted down like a tiny paper boat landing on the grass.",
+          analogy: "A deep, rich red color—just like ripe pomegranates or autumn Chinar leaves.",
+          question: "What color is 'crimson'?",
+          options: [
+            "Pale sky blue",
+            "Deep, rich red"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: "w3",
+          tag: "Story 3 • Night Sky",
+          textBefore: "Insha looked up through the window and felt ",
+          word: "curious",
+          textAfter: " about why the moon seemed to follow their car all the way home.",
+          analogy: "Having a brain full of 'Why?' and wanting to explore how things work!",
+          question: "A 'curious' 5th-grade explorer loves to...",
+          options: [
+            "Ask questions and discover how things work",
+            "Ignore new books and never try puzzles"
+          ],
+          correctIndex: 0
+        }
+      ],
+      scienceQuestions: {
+        exp1: {
+          options: [
+            "High near the mountain peak, the air is cold, cooling vapor into heavy water drops!",
+            "The mountain peak pushes the cloud into outer space."
+          ],
+          correctIndex: 0
+        },
+        exp2: {
+          options: [
+            "In the early morning when the sun is low",
+            "At noon when the sun is directly overhead"
+          ],
+          correctIndex: 1
+        }
+      },
+      vaultRewards: [
+        {
+          starsNeeded: 1,
+          title: "Chest 1: Reader's Spark",
+          note: "You earned your very first star! Never stop asking wonderful questions in 5th standard.",
+          coupon: "🎟️ DAD'S COUPON: One Extra Bedtime Story Tonight!"
+        },
+        {
+          starsNeeded: 3,
+          title: "Chest 2: Junior Scientist",
+          note: "Three stars unlocked! Your curiosity is your superpower—keep observing nature every day.",
+          coupon: "🍦 DAD'S COUPON: Special Ice Cream / Treat Date with Dad!"
+        },
+        {
+          starsNeeded: 5,
+          title: "Chest 3: Grand 5th-Grade Champion",
+          note: "All 5 stars collected! You are officially ready to conquer 5th Standard with joy and confidence.",
+          coupon: "📚 DAD'S COUPON: Pick Any New Storybook on Our Next Trip!"
+        }
+      ]
+    };
+
+    // =========================================================================
+    // APP STATE & WEB AUDIO ENGINE
+    // =========================================================================
+    const STORAGE_KEY = "insha_quest_v1";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      sealOpened: false,
+      solvedIds: [],
+      muted: false
+    };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateStarUI();
+      renderVault();
+    }
+
+    // Lightweight Synthesized Sound Effects (No external MP3 files required)
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(type) {
+      if (state.muted) return;
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+
+      if (type === "tap") {
+        osc.frequency.setValueAtTime(520, now);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.start(now);
+        osc.stop(now + 0.08);
+      } else if (type === "win") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.1);
+        osc.frequency.setValueAtTime(783.99, now + 0.2);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        osc.start(now);
+        osc.stop(now + 0.45);
+      } else if (type === "wrong") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(210, now);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.start(now);
+        osc.stop(now + 0.18);
+      }
+    }
+
+    // Confetti Celebration Burst
+    function triggerConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#D97706", "#1B4332", "#0284C7", "#EF4444", "#FBBF24"];
+      const pieces = Array.from({ length: 65 }, () => ({
+        x: canvas.width / 2,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 14,
+        vy: (Math.random() - 0.7) * 14,
+        size: Math.random() * 7 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 65
+      }));
+
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        pieces.forEach((p) => {
+          if (p.life > 0) {
+            alive = true;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.35;
+            p.life--;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+          }
+        });
+        if (alive) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      frame();
+    }
+
+    // Navigation & Header UI
+    function switchTab(tabId) {
+      playTone("tap");
+      document.querySelectorAll(".tab-panel").forEach((el) => el.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach((el) => el.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      document.querySelector(`.nav-item[data-tab="${tabId}"]`).classList.add("active");
+    }
+
+    function updateStarUI() {
+      document.getElementById("star-counter").textContent = `⭐ ${state.solvedIds.length} / 5`;
+      document.getElementById("sound-toggle").textContent = state.muted ? "🔇" : "🔊";
+    }
+
+    document.getElementById("sound-toggle").addEventListener("click", () => {
+      state.muted = !state.muted;
+      saveState();
+    });
+
+    // Welcome Envelope Logic
+    document.getElementById("dad-welcome-text").textContent = GIFT_CONFIG.welcomeLetter;
+    if (state.sealOpened) {
+      document.getElementById("sealed-view").style.display = "none";
+      document.getElementById("opened-view").style.display = "block";
+    }
+
+    document.getElementById("open-seal-btn").addEventListener("click", () => {
+      state.sealOpened = true;
+      playTone("win");
+      triggerConfetti();
+      document.getElementById("sealed-view").style.display = "none";
+      document.getElementById("opened-view").style.display = "block";
+      saveState();
+    });
+
+    // Render Quest 1: Word-Weaver's Garden
+    function renderStories() {
+      const container = document.getElementById("stories-container");
+      container.innerHTML = "";
+
+      GIFT_CONFIG.stories.forEach((story) => {
+        const isSolved = state.solvedIds.includes(story.id);
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="story-header">
+            <span class="story-tag">${story.tag}</span>
+            <span style="font-size: 13px; font-weight: 800; color: ${isSolved ? "var(--success)" : "var(--muted)"};">
+              ${isSolved ? "⭐ Star Earned!" : "Tap highlighted word"}
+            </span>
+          </div>
+          <div class="story-body">
+            ${story.textBefore}<span class="vocab-word ${isSolved ? "solved" : ""}" id="word-btn-${story.id}">${story.word}</span>${story.textAfter}
+          </div>
+          <div class="quiz-drawer" id="drawer-${story.id}" style="display: ${isSolved ? "block" : "none"};">
+            <div style="font-size: 13px; color: var(--forest); margin-bottom: 8px;">
+              💡 <strong>Think of it like this:</strong> ${story.analogy}
+            </div>
+            <div style="font-weight: 800; font-size: 14px;">${story.question}</div>
+            <div id="opts-${story.id}"></div>
+          </div>
+        `;
+        container.appendChild(card);
+
+        document.getElementById(`word-btn-${story.id}`).addEventListener("click", () => {
+          playTone("tap");
+          const drawer = document.getElementById(`drawer-${story.id}`);
+          drawer.style.display = drawer.style.display === "none" ? "block" : "none";
+        });
+
+        const optsBox = document.getElementById(`opts-${story.id}`);
+        story.options.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn" + (isSolved && idx === story.correctIndex ? " correct" : "");
+          btn.textContent = optText;
+          btn.addEventListener("click", () => {
+            if (idx === story.correctIndex) {
+              btn.classList.add("correct");
+              if (!state.solvedIds.includes(story.id)) {
+                state.solvedIds.push(story.id);
+                playTone("win");
+                triggerConfetti();
+                saveState();
+                renderStories();
+              }
+            } else {
+              btn.classList.add("wrong");
+              playTone("wrong");
+            }
+          });
+          optsBox.appendChild(btn);
+        });
+      });
+    }
+
+    // Quest 2: Interactive Science Sliders & Discovery Questions
+    const cloudSlider = document.getElementById("cloud-slider");
+    cloudSlider.addEventListener("input", (e) => {
+      const val = Number(e.target.value);
+      const vapor = document.getElementById("vapor-group");
+      const cloud = document.getElementById("cloud-group");
+      const rain = document.getElementById("rain-group");
+      const readout = document.getElementById("cloud-readout");
+
+      vapor.setAttribute("opacity", val > 20 ? "0.95" : "0.2");
+      const cloudX = 85 + (val / 100) * 65;
+      const cloudScale = 0.7 + (val / 100) * 0.45;
+      cloud.setAttribute("transform", `translate(${cloudX}, 34) scale(${cloudScale})`);
+      rain.setAttribute("opacity", val > 72 ? "1" : "0");
+
+      if (val <= 35) {
+        readout.textContent = "☀️ Warm sun heats the valley lake water...";
+      } else if (val <= 72) {
+        readout.textContent = "☁️ Water vapor rises and forms a thick cloud!";
+      } else {
+        readout.textContent = "🌧️ Cold mountain air cools the cloud into RAIN!";
+      }
+    });
+
+    const sunSlider = document.getElementById("sun-slider");
+    sunSlider.addEventListener("input", (e) => {
+      const val = Number(e.target.value);
+      const sun = document.getElementById("moving-sun");
+      const shadow = document.getElementById("tree-shadow");
+      const readout = document.getElementById("shadow-readout");
+
+      const sunX = 40 + (val / 100) * 240;
+      const sunY = 62 - Math.sin((val / 100) * Math.PI) * 38;
+      sun.setAttribute("cx", sunX);
+      sun.setAttribute("cy", sunY);
+
+      const offset = (50 - val) * 2.1;
+      const tipX = 160 + offset;
+      shadow.setAttribute("points", `155,112 165,112 ${tipX + 6},120 ${tipX - 6},120`);
+
+      if (val < 35) {
+        readout.textContent = "🌅 Morning: Low sun casts a LONG shadow East!";
+      } else if (val <= 65) {
+        readout.textContent = "☀️ Noon: Sun overhead makes a TINY shadow!";
+      } else {
+        readout.textContent = "🌇 Evening: Low sun casts a LONG shadow West!";
+      }
+    });
+
+    function renderScienceQuestions() {
+      ["exp1", "exp2"].forEach((expKey) => {
+        const qData = GIFT_CONFIG.scienceQuestions[expKey];
+        const container = document.getElementById(`${expKey}-options`);
+        const isSolved = state.solvedIds.includes(expKey);
+        if (isSolved) {
+          document.getElementById(`${expKey}-badge`).textContent = "⭐ Solved";
+          document.getElementById(`${expKey}-badge`).style.background = "var(--success-bg)";
+          document.getElementById(`${expKey}-badge`).style.color = "var(--success)";
+        }
+        container.innerHTML = "";
+        qData.options.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn" + (isSolved && idx === qData.correctIndex ? " correct" : "");
+          btn.textContent = optText;
+          btn.addEventListener("click", () => {
+            if (idx === qData.correctIndex) {
+              btn.classList.add("correct");
+              if (!state.solvedIds.includes(expKey)) {
+                state.solvedIds.push(expKey);
+                playTone("win");
+                triggerConfetti();
+                saveState();
+                renderScienceQuestions();
+              }
+            } else {
+              btn.classList.add("wrong");
+              playTone("wrong");
+            }
+          });
+          container.appendChild(btn);
+        });
+      });
+    }
+
+    // Render Quest 3: Dad's Secret Vault
+    function renderVault() {
+      const container = document.getElementById("vault-container");
+      const starCount = state.solvedIds.length;
+      container.innerHTML = "";
+
+      GIFT_CONFIG.vaultRewards.forEach((item) => {
+        const unlocked = starCount >= item.starsNeeded;
+        const card = document.createElement("div");
+        card.className = "vault-card" + (unlocked ? " unlocked" : "");
+        card.innerHTML = `
+          <div class="vault-header">
+            <strong style="font-family: 'Fredoka', sans-serif; font-size: 17px; color: var(--forest);">
+              ${unlocked ? "🔓" : "🔒"} ${item.title}
+            </strong>
+            <span class="lock-pill">${unlocked ? "UNLOCKED!" : `Need ${item.starsNeeded} ⭐`}</span>
+          </div>
+          ${
+            unlocked
+              ? `<p style="font-size: 14px; line-height: 1.5; margin: 10px 0 0;">${item.note}</p>
+                 <div class="coupon-box">${item.coupon}</div>`
+              : `<p style="font-size: 13px; color: var(--muted); margin: 8px 0 0;">
+                   Earn ${item.starsNeeded - starCount} more star(s) in Word Garden or Science Lab to open this chest!
+                 </p>`
+          }
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Initialize App
+    updateStarUI();
+    renderStories();
+    renderScienceQuestions();
+    renderVault();
+  </script>
+</body>
+</html>
