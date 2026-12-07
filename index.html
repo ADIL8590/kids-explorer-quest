@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Insha's 5th-Grade Explorer Quest</title>
+  <title>Insha's 5th-Grade Explorer Quest • v2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -40,7 +40,6 @@
       height: 100dvh;
     }
 
-    /* Mobile-First Shell (Centered on Desktop, Full-Screen on Phone) */
     #app-shell {
       max-width: 440px;
       margin: 0 auto;
@@ -53,7 +52,6 @@
       overflow: hidden;
     }
 
-    /* Top Header */
     header {
       background: var(--forest);
       color: #FFF;
@@ -87,7 +85,6 @@
       font-size: 17px;
       margin: 0;
       line-height: 1.1;
-      letter-spacing: 0.2px;
     }
 
     .brand span {
@@ -109,10 +106,7 @@
       padding: 6px 12px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
+      font-size: 13px;
       color: #FDE68A;
     }
 
@@ -129,17 +123,16 @@
       cursor: pointer;
     }
 
-    /* Main Scrollable Content Area */
     main {
       flex: 1;
       overflow-y: auto;
-      padding: 18px 16px calc(92px + env(safe-area-inset-bottom));
+      padding: 16px 16px calc(94px + env(safe-area-inset-bottom));
       scroll-behavior: smooth;
     }
 
     .tab-panel {
       display: none;
-      animation: fadeUp 0.28s ease;
+      animation: fadeUp 0.25s ease;
     }
 
     .tab-panel.active {
@@ -153,36 +146,34 @@
 
     h2.section-title {
       font-family: 'Fredoka', sans-serif;
-      font-size: 22px;
+      font-size: 21px;
       color: var(--forest);
-      margin: 0 0 6px;
+      margin: 0 0 4px;
     }
 
     p.section-sub {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--muted);
-      margin: 0 0 16px;
+      margin: 0 0 14px;
       line-height: 1.45;
     }
 
-    /* Card Styling */
     .card {
       background: var(--card-bg);
       border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
       border: 2px solid #EFE6D5;
       box-shadow: 0 4px 12px rgba(30, 41, 59, 0.04);
     }
 
-    /* Welcome / Wax Seal Envelope */
+    /* Welcome / Wax Seal */
     .envelope-box {
       background: linear-gradient(145deg, #FFFBEB, #FEF3C7);
       border: 2.5px dashed #F59E0B;
       border-radius: 24px;
       padding: 24px 20px;
       text-align: center;
-      position: relative;
     }
 
     .wax-seal {
@@ -199,12 +190,7 @@
       place-items: center;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(153, 27, 27, 0.35);
-      transition: transform 0.2s ease;
       animation: pulseSeal 2s infinite;
-    }
-
-    .wax-seal:active {
-      transform: scale(0.92);
     }
 
     @keyframes pulseSeal {
@@ -219,22 +205,21 @@
       border-radius: 16px;
       border-left: 5px solid var(--saffron);
       line-height: 1.6;
-      font-size: 15px;
+      font-size: 14.5px;
     }
 
     .btn-primary {
       width: 100%;
-      min-height: 50px;
+      min-height: 48px;
       border: none;
       border-radius: 14px;
       background: var(--forest);
       color: #FFF;
       font-family: 'Fredoka', sans-serif;
-      font-size: 17px;
+      font-size: 16px;
       cursor: pointer;
-      margin-top: 14px;
+      margin-top: 12px;
       box-shadow: 0 4px 0 #0F291E;
-      transition: transform 0.1s;
     }
 
     .btn-primary:active {
@@ -242,27 +227,91 @@
       box-shadow: 0 1px 0 #0F291E;
     }
 
-    /* Story & Interactive Vocabulary */
+    /* Chapter Grid for 13 Science Chapters */
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .chapter-card {
+      background: #FFF;
+      border: 2px solid #EFE6D5;
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.12s ease, border-color 0.2s;
+    }
+
+    .chapter-card:active {
+      transform: scale(0.98);
+    }
+
+    .chapter-card.completed {
+      border-color: #86EFAC;
+      background: #F0FDF4;
+    }
+
+    .ch-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--sky-soft);
+      color: var(--sky);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .chapter-card.completed .ch-num {
+      background: var(--success);
+      color: #FFF;
+    }
+
+    .ch-meta {
+      flex: 1;
+    }
+
+    .ch-meta strong {
+      display: block;
+      font-size: 14.5px;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .ch-meta span {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
     .story-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
+      gap: 8px;
     }
 
     .story-tag {
       background: var(--sky-soft);
       color: var(--sky);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
     }
 
     .story-body {
-      font-size: 16px;
-      line-height: 1.7;
-      color: var(--ink);
+      font-size: 15.5px;
+      line-height: 1.65;
     }
 
     .vocab-word {
@@ -283,8 +332,8 @@
     }
 
     .quiz-drawer {
-      margin-top: 14px;
-      padding: 14px;
+      margin-top: 12px;
+      padding: 13px;
       background: #F8FAFC;
       border-radius: 14px;
       border: 1.5px solid #CBD5E1;
@@ -294,14 +343,14 @@
       display: block;
       width: 100%;
       text-align: left;
-      min-height: 46px;
-      padding: 10px 14px;
+      min-height: 44px;
+      padding: 10px 13px;
       margin-top: 8px;
       border-radius: 12px;
       border: 2px solid var(--border);
       background: #FFF;
       font-family: 'Nunito', sans-serif;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--ink);
       cursor: pointer;
@@ -319,14 +368,13 @@
       color: #991B1B;
     }
 
-    /* Science Discovery Lab */
     .lab-stage {
       background: linear-gradient(180deg, #BAE6FD 0%, #E0F2FE 65%, #DCFCE7 65%, #86EFAC 100%);
       border-radius: 16px;
-      padding: 14px;
+      padding: 12px;
       position: relative;
       overflow: hidden;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       border: 2px solid #7DD3FC;
     }
 
@@ -341,19 +389,30 @@
     .slider-labels {
       display: flex;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--muted);
     }
 
-    /* Dad's Secret Vault */
+    .back-btn {
+      background: #F1F5F9;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--forest);
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
     .vault-card {
       border: 2px solid #E2E8F0;
       border-radius: 18px;
       padding: 16px;
       margin-bottom: 14px;
       background: #FFF;
-      transition: all 0.3s ease;
     }
 
     .vault-card.unlocked {
@@ -368,7 +427,7 @@
     }
 
     .lock-pill {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
@@ -388,12 +447,11 @@
       background: var(--forest);
       color: #FEF3C7;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       text-align: center;
       border: 2px dashed #FDE68A;
     }
 
-    /* Bottom Navigation Bar */
     nav.bottom-nav {
       position: absolute;
       bottom: 0;
@@ -433,7 +491,6 @@
       background: #ECFDF5;
     }
 
-    /* Confetti Canvas */
     #confetti-canvas {
       position: fixed;
       inset: 0;
@@ -451,11 +508,11 @@
         <div class="brand-badge">🧭</div>
         <div>
           <h1>Insha’s Explorer Quest</h1>
-          <span>Class 5 Adventure Edition</span>
+          <span>Class 5 Science & Story Lab</span>
         </div>
       </div>
       <div class="header-controls">
-        <div class="star-pill" id="star-counter">⭐ 0 / 5</div>
+        <div class="star-pill" id="star-counter">⭐ 0 / 16</div>
         <button class="icon-btn" id="sound-toggle" title="Toggle Sound">🔊</button>
       </div>
     </header>
@@ -464,11 +521,11 @@
       <!-- TAB 1: WELCOME LETTER -->
       <section id="tab-home" class="tab-panel active">
         <div id="sealed-view" class="envelope-box">
-          <div style="font-size: 13px; font-weight: 800; color: #B45309; text-transform: uppercase; letter-spacing: 1px;">
-            Official Dispatch • For One Explorer Only
+          <div style="font-size: 12.5px; font-weight: 800; color: #B45309; text-transform: uppercase; letter-spacing: 1px;">
+            Official Dispatch • Class 5 Edition
           </div>
           <h2 class="section-title" style="margin-top: 8px;">To: Insha Aadil</h2>
-          <p class="section-sub">A special pocket app built just for you by Dad to celebrate your big step into <strong>5th Standard</strong>!</p>
+          <p class="section-sub">Updated with all <strong>13 Chapters</strong> of your Class 5 Science textbook so you can experiment, play, and earn stars!</p>
           <button class="wax-seal" id="open-seal-btn" aria-label="Break Wax Seal">IA</button>
           <div style="font-weight: 800; font-size: 14px; color: var(--forest);">👆 Tap the red seal to open your letter</div>
         </div>
@@ -482,14 +539,14 @@
             <p style="margin: 0; font-weight: 800; color: var(--saffron);">— With love, Dad (Aadil)</p>
           </div>
 
-          <div class="card" style="margin-top: 16px;">
-            <h3 style="font-family: 'Fredoka', sans-serif; margin: 0 0 8px; color: var(--forest);">🗺️ How Your Quest Works</h3>
-            <p style="font-size: 14px; margin: 0 0 8px; line-height: 1.5;">
-              1. <strong>Word Garden:</strong> Tap glowing words inside stories to unlock their secret meanings.<br>
-              2. <strong>Science Lab:</strong> Control mountain rain clouds and sunshine shadows with your finger.<br>
-              3. <strong>Dad’s Vault:</strong> Every star you earn unlocks a secret note and real-life reward!
+          <div class="card" style="margin-top: 14px;">
+            <h3 style="font-family: 'Fredoka', sans-serif; margin: 0 0 8px; color: var(--forest);">🚀 What’s New in Version 2</h3>
+            <p style="font-size: 13.5px; margin: 0 0 8px; line-height: 1.5;">
+              • <strong>All 13 Science Chapters (pp. 10–99):</strong> Interactive labs & discovery challenges matching your school textbook.<br>
+              • <strong>Live Simulators:</strong> Control mountain rain clouds, tree shadows, heating states of matter, and Moon phases.<br>
+              • <strong>16-Star Vault:</strong> Collect stars to unlock 4 special Dad's Reward Chests!
             </p>
-            <button class="btn-primary" onclick="switchTab('tab-words')">Start Quest 1: Word Garden →</button>
+            <button class="btn-primary" onclick="switchTab('tab-science')">Explore All 13 Science Chapters →</button>
           </div>
         </div>
       </section>
@@ -497,109 +554,28 @@
       <!-- TAB 2: WORD-WEAVER'S GARDEN -->
       <section id="tab-words" class="tab-panel">
         <h2 class="section-title">🌿 Word-Weaver’s Garden</h2>
-        <p class="section-sub">Tap any <strong>highlighted word</strong> in the stories below to discover its meaning and earn a star!</p>
+        <p class="section-sub">Tap any <strong>highlighted word</strong> in the stories below to unlock its meaning and earn a star!</p>
         <div id="stories-container"></div>
       </section>
 
-      <!-- TAB 3: POCKET SCIENCE LAB -->
+      <!-- TAB 3: 13-CHAPTER SCIENCE LAB -->
       <section id="tab-science" class="tab-panel">
-        <h2 class="section-title">🔬 Pocket Science Lab</h2>
-        <p class="section-sub">Experiment like a real scientist! Move the sliders, observe carefully, and answer the discovery checks.</p>
-
-        <!-- Experiment 1: Mountain Rain Cloud Maker -->
-        <div class="card">
-          <div class="story-header">
-            <strong style="font-family: 'Fredoka', sans-serif; font-size: 17px; color: var(--forest);">1. Mountain Cloud Maker</strong>
-            <span class="story-tag" id="exp1-badge">Experiment A</span>
-          </div>
-          <div class="lab-stage">
-            <svg viewBox="0 0 320 140" width="100%" height="140">
-              <!-- Sun -->
-              <circle cx="42" cy="32" r="18" fill="#FBBF24" />
-              <!-- Mountain -->
-              <polygon points="150,135 235,28 320,135" fill="#475569" />
-              <polygon points="235,28 212,57 226,53 235,62 246,52 258,57" fill="#FFFFFF" />
-              <!-- Valley Lake -->
-              <ellipse cx="75" cy="128" rx="70" ry="12" fill="#0284C7" />
-              <!-- Rising Vapor Arrows -->
-              <g id="vapor-group" opacity="0.2">
-                <text x="55" y="105" font-size="16">♨️</text>
-                <text x="85" y="95" font-size="16">♨️</text>
-              </g>
-              <!-- Cloud -->
-              <g id="cloud-group" transform="translate(85, 38) scale(0.7)">
-                <circle cx="30" cy="25" r="20" fill="#FFFFFF" />
-                <circle cx="52" cy="20" r="24" fill="#FFFFFF" />
-                <circle cx="75" cy="25" r="19" fill="#FFFFFF" />
-              </g>
-              <!-- Raindrops -->
-              <g id="rain-group" opacity="0">
-                <text x="175" y="85" font-size="15">💧</text>
-                <text x="195" y="102" font-size="15">💧</text>
-                <text x="215" y="88" font-size="15">💧</text>
-              </g>
-            </svg>
-            <div id="cloud-readout" style="font-size: 13px; font-weight: 800; color: var(--forest); text-align: center;">
-              Slide to warm the lake water and lift the vapor!
-            </div>
-          </div>
-          <input type="range" id="cloud-slider" min="0" max="100" value="15" />
-          <div class="slider-labels">
-            <span>Cool Lake</span>
-            <span>Rising Vapor</span>
-            <span>Mountain Rain!</span>
-          </div>
-
-          <div class="quiz-drawer" style="margin-top: 12px;">
-            <div style="font-weight: 800; font-size: 14px; color: var(--forest);">
-              🤔 Scientist Question: Why did the cloud turn into rain near the mountain peak?
-            </div>
-            <div id="exp1-options"></div>
-          </div>
+        <div id="chapter-list-view">
+          <h2 class="section-title">🔬 Class 5 Science Lab (13 Chapters)</h2>
+          <p class="section-sub">Tap any chapter from your textbook to launch its interactive experiment & earn a star!</p>
+          <div class="chapter-grid" id="chapter-grid"></div>
         </div>
 
-        <!-- Experiment 2: Sun & Shadow Explorer -->
-        <div class="card">
-          <div class="story-header">
-            <strong style="font-family: 'Fredoka', sans-serif; font-size: 17px; color: var(--forest);">2. Chinar Tree Shadow Clock</strong>
-            <span class="story-tag" id="exp2-badge">Experiment B</span>
-          </div>
-          <div class="lab-stage" style="background: linear-gradient(180deg, #FEF3C7 0%, #E0F2FE 68%, #BBF7D0 68%, #4ADE80 100%);">
-            <svg viewBox="0 0 320 140" width="100%" height="140">
-              <!-- Moving Sun -->
-              <circle id="moving-sun" cx="45" cy="55" r="18" fill="#F59E0B" />
-              <!-- Dynamic Shadow -->
-              <polygon id="tree-shadow" points="155,112 165,112 275,118 265,122" fill="rgba(15, 23, 42, 0.32)" />
-              <!-- Chinar Tree Trunk & Leaves -->
-              <rect x="155" y="72" width="10" height="40" rx="3" fill="#78350F" />
-              <circle cx="160" cy="56" r="24" fill="#15803D" />
-              <circle cx="144" cy="64" r="16" fill="#166534" />
-              <circle cx="176" cy="64" r="16" fill="#166534" />
-            </svg>
-            <div id="shadow-readout" style="font-size: 13px; font-weight: 800; color: var(--forest); text-align: center;">
-              Time: Morning — Long shadow pointing East!
-            </div>
-          </div>
-          <input type="range" id="sun-slider" min="0" max="100" value="10" />
-          <div class="slider-labels">
-            <span>🌅 Morning</span>
-            <span>☀️ Noon</span>
-            <span>🌇 Evening</span>
-          </div>
-
-          <div class="quiz-drawer" style="margin-top: 12px;">
-            <div style="font-weight: 800; font-size: 14px; color: var(--forest);">
-              🤔 Scientist Question: When is the Chinar tree's shadow the SHORTEST?
-            </div>
-            <div id="exp2-options"></div>
-          </div>
+        <div id="chapter-detail-view" style="display: none;">
+          <button class="back-btn" onclick="closeChapterDetail()">← Back to All 13 Chapters</button>
+          <div id="chapter-detail-content"></div>
         </div>
       </section>
 
       <!-- TAB 4: DAD'S SECRET VAULT -->
       <section id="tab-vault" class="tab-panel">
         <h2 class="section-title">🎁 Dad’s Secret Vault</h2>
-        <p class="section-sub">Collect stars in the Word Garden and Science Lab to break open your 5th-Grade Treasure Chests!</p>
+        <p class="section-sub">Collect up to <strong>16 stars</strong> across Word Garden and your 13 Science chapters to open every chest!</p>
         <div id="vault-container"></div>
       </section>
     </main>
@@ -615,7 +591,7 @@
       </button>
       <button class="nav-item" data-tab="tab-science" onclick="switchTab('tab-science')">
         <span class="nav-icon">🔬</span>
-        <span>Science</span>
+        <span>Science (13)</span>
       </button>
       <button class="nav-item" data-tab="tab-vault" onclick="switchTab('tab-vault')">
         <span class="nav-icon">🎁</span>
@@ -626,12 +602,12 @@
 
   <script>
     // =========================================================================
-    // CUSTOMIZE YOUR PERSONAL GIFT DETAILS RIGHT HERE
+    // PERSONALIZED CONTENT & 13-CHAPTER SYLLABUS FROM INSHA'S SCIENCE BOOK
     // =========================================================================
     const GIFT_CONFIG = {
       recipientName: "Insha",
       welcomeLetter:
-        "Watching you step into 5th Standard is one of my proudest moments! You always ask 'Why?' and 'How?' about everything around you—from the clouds over our mountains to the stories in your books. I built this tiny app just for you so you can play, discover new words, and unlock a few real-world surprises from me.",
+        "Watching you step into 5th Standard is one of my proudest moments! I synced your entire 13-chapter Class 5 Science book right into this app. Whenever you learn a chapter at school, open it here to play with the interactive science labs, test your curiosity, and unlock real-world surprises from me.",
       stories: [
         {
           id: "w1",
@@ -676,53 +652,244 @@
           correctIndex: 0
         }
       ],
-      scienceQuestions: {
-        exp1: {
+      chapters: [
+        {
+          id: "ch1",
+          num: 1,
+          page: 10,
+          icon: "🌱",
+          title: "Plants Reproduction",
+          summary: "New plants grow from seeds, spores, or body parts like roots, stems, and leaves! Seeds travel far away by wind, water, animals, and explosion so baby plants get enough sunlight and space.",
+          labNote: "🔍 Field Clue: Dandelion and maple seeds have tiny feathery parachutes or wings to ride the mountain breeze.",
+          question: "What three things does a healthy seed need to germinate (wake up and sprout)?",
           options: [
-            "High near the mountain peak, the air is cold, cooling vapor into heavy water drops!",
-            "The mountain peak pushes the cloud into outer space."
+            "Water, warmth, and air (oxygen)",
+            "Darkness, ice cubes, and plastic wrap"
           ],
           correctIndex: 0
         },
-        exp2: {
+        {
+          id: "ch2",
+          num: 2,
+          page: 20,
+          icon: "🐾",
+          title: "Animals Habitats and Adaptations",
+          summary: "Every animal has special body features called adaptations that help it survive in its home (habitat)—from snowy peaks to hot deserts and deep oceans.",
+          labNote: "🔍 Field Clue: Snow leopards have thick fur and wide paws that act like snowshoes on Himalayan slopes!",
+          question: "Why do fish have streamlined bodies and gills?",
           options: [
-            "In the early morning when the sun is low",
-            "At noon when the sun is directly overhead"
+            "To glide smoothly through water and breathe dissolved oxygen",
+            "To climb tall Chinar trees during winter"
           ],
-          correctIndex: 1
+          correctIndex: 0
+        },
+        {
+          id: "ch3",
+          num: 3,
+          page: 30,
+          icon: "🦴",
+          title: "Human Skeletal System",
+          summary: "An adult human skeleton has 206 bones that give our body shape, protect delicate organs like the heart and brain, and work with muscles so we can run and jump.",
+          labNote: "🔍 Body Check: Your skull acts like a natural helmet for your brain, while your ribcage shields your heart and lungs.",
+          question: "Which type of joint lets your shoulder and hip swing in a full circle?",
+          options: [
+            "Ball-and-socket joint",
+            "Hinge joint (like a door)"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "ch4",
+          num: 4,
+          page: 38,
+          icon: "🧠",
+          title: "Nervous System",
+          summary: "The brain, spinal cord, and nerves form your body's super-fast messaging network—carrying signals from your five senses in a split second!",
+          labNote: "🔍 Reflex Check: If you touch something hot, your spinal cord triggers a fast reflex pull-back before you even think about it.",
+          question: "Which part of the brain controls balance, posture, and smooth movement when you ride a bicycle?",
+          options: [
+            "Cerebellum",
+            "Ribcage"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "ch5",
+          num: 5,
+          page: 45,
+          icon: "🥗",
+          title: "Food and Health",
+          summary: "A balanced diet gives your growing 5th-grade body carbohydrates for energy, proteins for muscle growth, fats for warmth, and vitamins & minerals to fight germs.",
+          labNote: "🔍 Nutrition Clue: Vitamin C in citrus fruits helps heal cuts, while Calcium in milk builds strong bones and teeth.",
+          question: "Which nutrient group is known as 'body-building food' because it helps you grow taller and stronger?",
+          options: [
+            "Proteins (like dal, eggs, milk, and nuts)",
+            "Sugary sodas and candy"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "ch6",
+          num: 6,
+          page: 54,
+          icon: "🩹",
+          title: "First Aid",
+          summary: "First aid is the immediate, calm help given to an injured person before a doctor arrives. Knowing basic safety prevents small accidents from getting worse.",
+          labNote: "🔍 Safety Rule: Never touch electrical switches with wet hands, and always keep an antiseptic kit handy.",
+          question: "What is the very first thing you should do for a minor burn on a finger?",
+          options: [
+            "Hold it under cool running water for several minutes",
+            "Rub butter or ink onto the burn"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "ch7",
+          num: 7,
+          page: 60,
+          icon: "🧊",
+          title: "Solid, Liquid and Gas",
+          summary: "All matter is made of tiny invisible molecules! Heating gives molecules energy to spread apart, turning solid ice into liquid water and then into steam (gas).",
+          simType: "matter",
+          question: "What happens to water molecules when ice is heated above 0°C?",
+          options: [
+            "They gain energy, loosen up, and flow as a liquid",
+            "They freeze even harder into rock"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "ch8",
+          num: 8,
+          page: 65,
+          icon: "🪨",
+          title: "Rocks and Minerals",
+          summary: "Earth's crust is built from three major rock families: Igneous (from cooled lava), Sedimentary (pressed layers of sand & shells), and Metamorphic (changed by heat & pressure).",
+          labNote: "🔍 Earth Clue: Granite is a hard igneous rock, while marble is a metamorphic rock formed from limestone!",
+          question: "Which type of rock is formed when molten magma or lava cools down?",
+          options: [
+            "Igneous rock",
+            "Plastic rock"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "ch9",
+          num: 9,
+          page: 73,
+          icon: "⚙️",
+          title: "Simple Machines and Energy",
+          summary: "Simple machines—lever, pulley, wheel-and-axle, inclined plane, wedge, and screw—make work easier by changing the direction or strength of a force.",
+          labNote: "🔍 Everyday Science: A playground seesaw is a lever, and a flagpole rope uses a pulley to lift the flag high!",
+          question: "Which simple machine is a ramp that helps roll heavy boxes onto a truck?",
+          options: [
+            "Inclined plane",
+            "Magnet"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "ch10",
+          num: 10,
+          page: 80,
+          icon: "🌧️",
+          title: "Air and Water",
+          summary: "Air surrounds Earth in layers and exerts pressure. Meanwhile, the Sun powers the water cycle—evaporating lake water into clouds that cool and fall as rain or snow.",
+          simType: "cloud",
+          question: "Why did the rising water vapor turn into rain near the cold mountain peak?",
+          options: [
+            "Cold air high up cools vapor into heavy liquid droplets (condensation)!",
+            "The mountain peak pushes the cloud into outer space"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "ch11",
+          num: 11,
+          page: 86,
+          icon: "🌙",
+          title: "The Earth, the Sun and the Moon",
+          summary: "Earth spins on its axis once every 24 hours (causing day and night) and orbits the Sun in 365¼ days. The Moon reflects sunlight, showing different phases as it orbits Earth.",
+          simType: "moon",
+          question: "Does the Moon produce its own light like the Sun?",
+          options: [
+            "No—the Moon shines by reflecting sunlight toward Earth",
+            "Yes—it is made of burning fire"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "ch12",
+          num: 12,
+          page: 94,
+          icon: "☀️",
+          title: "Light and Shadow",
+          summary: "Light travels in straight lines. When an opaque object blocks light, a dark shadow forms on the opposite side—changing length as the Sun moves across the sky.",
+          simType: "shadow",
+          question: "When is the Chinar tree's shadow the SHORTEST during the day?",
+          options: [
+            "At noon when the Sun is high directly overhead",
+            "Early in the morning at sunrise"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: "ch13",
+          num: 13,
+          page: 99,
+          icon: "🏔️",
+          title: "Natural Disaster",
+          summary: "Earthquakes, floods, and landslides are powerful natural events. Staying calm, knowing safe indoor spots, and keeping an emergency kit keep families safe.",
+          labNote: "🔍 Valley Safety: During an earthquake tremor, 'Drop, Cover, and Hold On' under a sturdy table away from glass windows.",
+          question: "What is the safest immediate action indoors during an earthquake?",
+          options: [
+            "Drop, Cover under a sturdy desk/table, and Hold On",
+            "Stand right next to tall glass windows"
+          ],
+          correctIndex: 0
         }
-      },
+      ],
       vaultRewards: [
         {
-          starsNeeded: 1,
-          title: "Chest 1: Reader's Spark",
-          note: "You earned your very first star! Never stop asking wonderful questions in 5th standard.",
+          starsNeeded: 2,
+          title: "Chest 1: Curious Spark",
+          note: "2 stars earned! You've started exploring your 5th-grade world like a true scientist.",
           coupon: "🎟️ DAD'S COUPON: One Extra Bedtime Story Tonight!"
         },
         {
-          starsNeeded: 3,
-          title: "Chest 2: Junior Scientist",
-          note: "Three stars unlocked! Your curiosity is your superpower—keep observing nature every day.",
+          starsNeeded: 6,
+          title: "Chest 2: Valley Explorer",
+          note: "6 stars unlocked! Your curiosity across words and science chapters is shining bright.",
           coupon: "🍦 DAD'S COUPON: Special Ice Cream / Treat Date with Dad!"
         },
         {
-          starsNeeded: 5,
-          title: "Chest 3: Grand 5th-Grade Champion",
-          note: "All 5 stars collected! You are officially ready to conquer 5th Standard with joy and confidence.",
+          starsNeeded: 11,
+          title: "Chest 3: Junior Lab Master",
+          note: "11 stars collected! You've mastered almost the entire Class 5 Science syllabus.",
+          coupon: "🎨 DAD'S COUPON: New Art / Craft Set or Science Kit!"
+        },
+        {
+          starsNeeded: 16,
+          title: "Chest 4: Grand 5th-Grade Champion",
+          note: "ALL 16 STARS UNLOCKED! You conquered every word puzzle and all 13 Science chapters!",
           coupon: "📚 DAD'S COUPON: Pick Any New Storybook on Our Next Trip!"
         }
       ]
     };
 
     // =========================================================================
-    // APP STATE & WEB AUDIO ENGINE
+    // STATE, AUDIO & CONFETTI ENGINE
     // =========================================================================
-    const STORAGE_KEY = "insha_quest_v1";
+    const STORAGE_KEY = "insha_quest_v2";
+    // Migrate any stars earned in v1 seamlessly
+    const oldState = JSON.parse(localStorage.getItem("insha_quest_v1") || "null");
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
-      sealOpened: false,
-      solvedIds: [],
-      muted: false
+      sealOpened: oldState ? oldState.sealOpened : false,
+      solvedIds: oldState ? oldState.solvedIds : [],
+      muted: oldState ? oldState.muted : false
     };
+
+    const TOTAL_STARS = GIFT_CONFIG.stories.length + GIFT_CONFIG.chapters.length; // 16
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -730,7 +897,6 @@
       renderVault();
     }
 
-    // Lightweight Synthesized Sound Effects (No external MP3 files required)
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     function playTone(type) {
       if (state.muted) return;
@@ -766,7 +932,6 @@
       }
     }
 
-    // Confetti Celebration Burst
     function triggerConfetti() {
       const canvas = document.getElementById("confetti-canvas");
       const ctx = canvas.getContext("2d");
@@ -803,17 +968,17 @@
       frame();
     }
 
-    // Navigation & Header UI
     function switchTab(tabId) {
       playTone("tap");
       document.querySelectorAll(".tab-panel").forEach((el) => el.classList.remove("active"));
       document.querySelectorAll(".nav-item").forEach((el) => el.classList.remove("active"));
       document.getElementById(tabId).classList.add("active");
       document.querySelector(`.nav-item[data-tab="${tabId}"]`).classList.add("active");
+      if (tabId === "tab-science") closeChapterDetail();
     }
 
     function updateStarUI() {
-      document.getElementById("star-counter").textContent = `⭐ ${state.solvedIds.length} / 5`;
+      document.getElementById("star-counter").textContent = `⭐ ${state.solvedIds.length} / ${TOTAL_STARS}`;
       document.getElementById("sound-toggle").textContent = state.muted ? "🔇" : "🔊";
     }
 
@@ -822,7 +987,7 @@
       saveState();
     });
 
-    // Welcome Envelope Logic
+    // Welcome Envelope
     document.getElementById("dad-welcome-text").textContent = GIFT_CONFIG.welcomeLetter;
     if (state.sealOpened) {
       document.getElementById("sealed-view").style.display = "none";
@@ -838,7 +1003,7 @@
       saveState();
     });
 
-    // Render Quest 1: Word-Weaver's Garden
+    // Quest 1: Word-Weaver's Garden
     function renderStories() {
       const container = document.getElementById("stories-container");
       container.innerHTML = "";
@@ -850,7 +1015,7 @@
         card.innerHTML = `
           <div class="story-header">
             <span class="story-tag">${story.tag}</span>
-            <span style="font-size: 13px; font-weight: 800; color: ${isSolved ? "var(--success)" : "var(--muted)"};">
+            <span style="font-size: 12.5px; font-weight: 800; color: ${isSolved ? "var(--success)" : "var(--muted)"};">
               ${isSolved ? "⭐ Star Earned!" : "Tap highlighted word"}
             </span>
           </div>
@@ -861,7 +1026,7 @@
             <div style="font-size: 13px; color: var(--forest); margin-bottom: 8px;">
               💡 <strong>Think of it like this:</strong> ${story.analogy}
             </div>
-            <div style="font-weight: 800; font-size: 14px;">${story.question}</div>
+            <div style="font-weight: 800; font-size: 13.5px;">${story.question}</div>
             <div id="opts-${story.id}"></div>
           </div>
         `;
@@ -898,91 +1063,226 @@
       });
     }
 
-    // Quest 2: Interactive Science Sliders & Discovery Questions
-    const cloudSlider = document.getElementById("cloud-slider");
-    cloudSlider.addEventListener("input", (e) => {
-      const val = Number(e.target.value);
-      const vapor = document.getElementById("vapor-group");
-      const cloud = document.getElementById("cloud-group");
-      const rain = document.getElementById("rain-group");
-      const readout = document.getElementById("cloud-readout");
-
-      vapor.setAttribute("opacity", val > 20 ? "0.95" : "0.2");
-      const cloudX = 85 + (val / 100) * 65;
-      const cloudScale = 0.7 + (val / 100) * 0.45;
-      cloud.setAttribute("transform", `translate(${cloudX}, 34) scale(${cloudScale})`);
-      rain.setAttribute("opacity", val > 72 ? "1" : "0");
-
-      if (val <= 35) {
-        readout.textContent = "☀️ Warm sun heats the valley lake water...";
-      } else if (val <= 72) {
-        readout.textContent = "☁️ Water vapor rises and forms a thick cloud!";
-      } else {
-        readout.textContent = "🌧️ Cold mountain air cools the cloud into RAIN!";
-      }
-    });
-
-    const sunSlider = document.getElementById("sun-slider");
-    sunSlider.addEventListener("input", (e) => {
-      const val = Number(e.target.value);
-      const sun = document.getElementById("moving-sun");
-      const shadow = document.getElementById("tree-shadow");
-      const readout = document.getElementById("shadow-readout");
-
-      const sunX = 40 + (val / 100) * 240;
-      const sunY = 62 - Math.sin((val / 100) * Math.PI) * 38;
-      sun.setAttribute("cx", sunX);
-      sun.setAttribute("cy", sunY);
-
-      const offset = (50 - val) * 2.1;
-      const tipX = 160 + offset;
-      shadow.setAttribute("points", `155,112 165,112 ${tipX + 6},120 ${tipX - 6},120`);
-
-      if (val < 35) {
-        readout.textContent = "🌅 Morning: Low sun casts a LONG shadow East!";
-      } else if (val <= 65) {
-        readout.textContent = "☀️ Noon: Sun overhead makes a TINY shadow!";
-      } else {
-        readout.textContent = "🌇 Evening: Low sun casts a LONG shadow West!";
-      }
-    });
-
-    function renderScienceQuestions() {
-      ["exp1", "exp2"].forEach((expKey) => {
-        const qData = GIFT_CONFIG.scienceQuestions[expKey];
-        const container = document.getElementById(`${expKey}-options`);
-        const isSolved = state.solvedIds.includes(expKey);
-        if (isSolved) {
-          document.getElementById(`${expKey}-badge`).textContent = "⭐ Solved";
-          document.getElementById(`${expKey}-badge`).style.background = "var(--success-bg)";
-          document.getElementById(`${expKey}-badge`).style.color = "var(--success)";
-        }
-        container.innerHTML = "";
-        qData.options.forEach((optText, idx) => {
-          const btn = document.createElement("button");
-          btn.className = "option-btn" + (isSolved && idx === qData.correctIndex ? " correct" : "");
-          btn.textContent = optText;
-          btn.addEventListener("click", () => {
-            if (idx === qData.correctIndex) {
-              btn.classList.add("correct");
-              if (!state.solvedIds.includes(expKey)) {
-                state.solvedIds.push(expKey);
-                playTone("win");
-                triggerConfetti();
-                saveState();
-                renderScienceQuestions();
-              }
-            } else {
-              btn.classList.add("wrong");
-              playTone("wrong");
-            }
-          });
-          container.appendChild(btn);
-        });
+    // Quest 2: 13-Chapter Science Lab
+    function renderChapterGrid() {
+      const grid = document.getElementById("chapter-grid");
+      grid.innerHTML = "";
+      GIFT_CONFIG.chapters.forEach((ch) => {
+        const isDone = state.solvedIds.includes(ch.id);
+        const btn = document.createElement("button");
+        btn.className = "chapter-card" + (isDone ? " completed" : "");
+        btn.innerHTML = `
+          <div class="ch-num">${ch.num}</div>
+          <div class="ch-meta">
+            <strong>${ch.icon} ${ch.title}</strong>
+            <span>Textbook Page ${ch.page} ${ch.simType ? "• Interactive Simulator" : "• Discovery Lab"}</span>
+          </div>
+          <div style="font-size: 16px;">${isDone ? "⭐" : "➡️"}</div>
+        `;
+        btn.addEventListener("click", () => openChapterDetail(ch));
+        grid.appendChild(btn);
       });
     }
 
-    // Render Quest 3: Dad's Secret Vault
+    function closeChapterDetail() {
+      document.getElementById("chapter-detail-view").style.display = "none";
+      document.getElementById("chapter-list-view").style.display = "block";
+      renderChapterGrid();
+    }
+
+    function getSimulationHTML(simType) {
+      if (simType === "cloud") {
+        return `
+          <div class="lab-stage">
+            <svg viewBox="0 0 320 135" width="100%" height="135">
+              <circle cx="42" cy="32" r="18" fill="#FBBF24" />
+              <polygon points="150,130 235,25 320,130" fill="#475569" />
+              <polygon points="235,25 212,54 226,50 235,59 246,49 258,54" fill="#FFFFFF" />
+              <ellipse cx="75" cy="123" rx="70" ry="11" fill="#0284C7" />
+              <g id="vapor-group" opacity="0.2"><text x="55" y="100" font-size="16">♨️</text><text x="85" y="90" font-size="16">♨️</text></g>
+              <g id="cloud-group" transform="translate(85, 34) scale(0.7)">
+                <circle cx="30" cy="25" r="20" fill="#FFFFFF" /><circle cx="52" cy="20" r="24" fill="#FFFFFF" /><circle cx="75" cy="25" r="19" fill="#FFFFFF" />
+              </g>
+              <g id="rain-group" opacity="0"><text x="175" y="82" font-size="15">💧</text><text x="195" y="98" font-size="15">💧</text><text x="215" y="85" font-size="15">💧</text></g>
+            </svg>
+            <div id="cloud-readout" style="font-size: 12.5px; font-weight: 800; color: var(--forest); text-align: center;">Slide to heat the lake water and lift vapor!</div>
+          </div>
+          <input type="range" id="cloud-slider" min="0" max="100" value="15" />
+          <div class="slider-labels"><span>Cool Lake</span><span>Rising Vapor</span><span>Mountain Rain!</span></div>
+        `;
+      }
+      if (simType === "shadow") {
+        return `
+          <div class="lab-stage" style="background: linear-gradient(180deg, #FEF3C7 0%, #E0F2FE 68%, #BBF7D0 68%, #4ADE80 100%);">
+            <svg viewBox="0 0 320 135" width="100%" height="135">
+              <circle id="moving-sun" cx="45" cy="55" r="18" fill="#F59E0B" />
+              <polygon id="tree-shadow" points="155,108 165,108 275,115 265,119" fill="rgba(15, 23, 42, 0.32)" />
+              <rect x="155" y="68" width="10" height="40" rx="3" fill="#78350F" />
+              <circle cx="160" cy="52" r="24" fill="#15803D" />
+              <circle cx="144" cy="60" r="16" fill="#166534" />
+              <circle cx="176" cy="60" r="16" fill="#166534" />
+            </svg>
+            <div id="shadow-readout" style="font-size: 12.5px; font-weight: 800; color: var(--forest); text-align: center;">Morning: Long shadow pointing East!</div>
+          </div>
+          <input type="range" id="sun-slider" min="0" max="100" value="10" />
+          <div class="slider-labels"><span>🌅 Morning</span><span>☀️ Noon</span><span>🌇 Evening</span></div>
+        `;
+      }
+      if (simType === "matter") {
+        return `
+          <div class="lab-stage" style="background: #0F172A; border-color: #38BDF8;">
+            <svg id="matter-svg" viewBox="0 0 320 120" width="100%" height="120"></svg>
+            <div id="matter-readout" style="font-size: 12.5px; font-weight: 800; color: #7DD3FC; text-align: center;">❄️ SOLID ICE (-10°C): Molecules packed tightly!</div>
+          </div>
+          <input type="range" id="matter-slider" min="-10" max="110" value="-10" />
+          <div class="slider-labels"><span>❄️ Ice (-10°C)</span><span>💧 Water (25°C)</span><span>♨️ Steam (110°C)</span></div>
+        `;
+      }
+      if (simType === "moon") {
+        return `
+          <div class="lab-stage" style="background: #090D16; border-color: #6366F1;">
+            <svg viewBox="0 0 320 125" width="100%" height="125">
+              <text x="18" y="68" font-size="26">☀️</text>
+              <circle cx="160" cy="62" r="18" fill="#0284C7" />
+              <circle cx="160" cy="62" r="44" fill="none" stroke="rgba(255,255,255,0.2)" stroke-dasharray="3 3" />
+              <circle id="orbit-moon" cx="116" cy="62" r="9" fill="#FDE68A" />
+              <text id="phase-emoji" x="265" y="68" font-size="28">🌑</text>
+            </svg>
+            <div id="moon-readout" style="font-size: 12.5px; font-weight: 800; color: #FDE68A; text-align: center;">🌑 New Moon (Dark side faces Earth)</div>
+          </div>
+          <input type="range" id="moon-slider" min="0" max="100" value="0" />
+          <div class="slider-labels"><span>🌑 New</span><span>🌓 Half</span><span>🌕 Full</span><span>🌗 Half</span></div>
+        `;
+      }
+      return "";
+    }
+
+    function bindSimulationEvents(simType) {
+      if (simType === "cloud") {
+        document.getElementById("cloud-slider").addEventListener("input", (e) => {
+          const val = Number(e.target.value);
+          document.getElementById("vapor-group").setAttribute("opacity", val > 20 ? "0.95" : "0.2");
+          document.getElementById("cloud-group").setAttribute("transform", `translate(${85 + (val / 100) * 65}, 34) scale(${0.7 + (val / 100) * 0.45})`);
+          document.getElementById("rain-group").setAttribute("opacity", val > 72 ? "1" : "0");
+          const r = document.getElementById("cloud-readout");
+          r.textContent = val <= 35 ? "☀️ Warm sun heats the lake water..." : val <= 72 ? "☁️ Water vapor rises and forms a cloud!" : "🌧️ Cold mountain air cools the cloud into RAIN!";
+        });
+      } else if (simType === "shadow") {
+        document.getElementById("sun-slider").addEventListener("input", (e) => {
+          const val = Number(e.target.value);
+          const sunX = 40 + (val / 100) * 240;
+          const sunY = 60 - Math.sin((val / 100) * Math.PI) * 36;
+          document.getElementById("moving-sun").setAttribute("cx", sunX);
+          document.getElementById("moving-sun").setAttribute("cy", sunY);
+          const tipX = 160 + (50 - val) * 2.1;
+          document.getElementById("tree-shadow").setAttribute("points", `155,108 165,108 ${tipX + 6},117 ${tipX - 6},117`);
+          const r = document.getElementById("shadow-readout");
+          r.textContent = val < 35 ? "🌅 Morning: Low sun casts a LONG shadow East!" : val <= 65 ? "☀️ Noon: Sun overhead makes a TINY shadow!" : "🌇 Evening: Low sun casts a LONG shadow West!";
+        });
+      } else if (simType === "matter") {
+        const svg = document.getElementById("matter-svg");
+        const drawParticles = (temp) => {
+          svg.innerHTML = "";
+          const isSolid = temp <= 0;
+          const isGas = temp >= 100;
+          for (let i = 0; i < 12; i++) {
+            const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            let cx, cy;
+            if (isSolid) {
+              cx = 125 + (i % 4) * 22;
+              cy = 35 + Math.floor(i / 4) * 22;
+            } else if (!isGas) {
+              cx = 95 + (i % 6) * 26 + (Math.sin(temp + i) * 6);
+              cy = 68 + Math.floor(i / 6) * 22 + (Math.cos(temp + i) * 4);
+            } else {
+              cx = 40 + ((i * 53 + temp * 3) % 240);
+              cy = 20 + ((i * 37 + temp * 2) % 80);
+            }
+            c.setAttribute("cx", cx);
+            c.setAttribute("cy", cy);
+            c.setAttribute("r", "7");
+            c.setAttribute("fill", isSolid ? "#93C5FD" : isGas ? "#FDE68A" : "#38BDF8");
+            svg.appendChild(c);
+          }
+          document.getElementById("matter-readout").textContent = isSolid
+            ? `❄️ SOLID ICE (${temp}°C): Molecules locked tightly!`
+            : isGas
+            ? `♨️ GAS / STEAM (${temp}°C): Molecules zoom freely everywhere!`
+            : `💧 LIQUID WATER (${temp}°C): Molecules slide past each other!`;
+        };
+        drawParticles(-10);
+        document.getElementById("matter-slider").addEventListener("input", (e) => drawParticles(Number(e.target.value)));
+      } else if (simType === "moon") {
+        document.getElementById("moon-slider").addEventListener("input", (e) => {
+          const val = Number(e.target.value);
+          const angle = Math.PI + (val / 100) * Math.PI * 2;
+          document.getElementById("orbit-moon").setAttribute("cx", 160 + Math.cos(angle) * 44);
+          document.getElementById("orbit-moon").setAttribute("cy", 62 + Math.sin(angle) * 44);
+          const emoji = document.getElementById("phase-emoji");
+          const r = document.getElementById("moon-readout");
+          if (val < 15 || val > 88) { emoji.textContent = "🌑"; r.textContent = "🌑 New Moon: Dark side faces Earth"; }
+          else if (val < 38) { emoji.textContent = "🌓"; r.textContent = "🌓 First Quarter (Half Moon)"; }
+          else if (val < 62) { emoji.textContent = "🌕"; r.textContent = "🌕 Full Moon: Whole lit face visible!"; }
+          else { emoji.textContent = "🌗"; r.textContent = "🌗 Last Quarter (Half Moon)"; }
+        });
+      }
+    }
+
+    function openChapterDetail(ch) {
+      playTone("tap");
+      document.getElementById("chapter-list-view").style.display = "none";
+      const detailView = document.getElementById("chapter-detail-view");
+      detailView.style.display = "block";
+      const isSolved = state.solvedIds.includes(ch.id);
+
+      document.getElementById("chapter-detail-content").innerHTML = `
+        <div class="card">
+          <div class="story-header">
+            <span class="story-tag">Chapter ${ch.num} • Page ${ch.page}</span>
+            <span style="font-size: 12.5px; font-weight: 800; color: ${isSolved ? "var(--success)" : "var(--saffron)"};">
+              ${isSolved ? "⭐ Chapter Star Earned!" : "Earn 1 Star"}
+            </span>
+          </div>
+          <h3 style="font-family: 'Fredoka', sans-serif; font-size: 20px; color: var(--forest); margin: 4px 0 10px;">
+            ${ch.icon} ${ch.title}
+          </h3>
+          <p style="font-size: 14.5px; line-height: 1.6; margin: 0 0 12px;">${ch.summary}</p>
+          ${ch.simType ? getSimulationHTML(ch.simType) : `<div style="background: #ECFDF5; padding: 12px; border-radius: 12px; font-size: 13.5px; color: var(--forest); font-weight: 700;">${ch.labNote}</div>`}
+
+          <div class="quiz-drawer">
+            <div style="font-weight: 800; font-size: 14px; color: var(--forest);">🤔 Discovery Check: ${ch.question}</div>
+            <div id="ch-opts"></div>
+          </div>
+        </div>
+      `;
+
+      if (ch.simType) bindSimulationEvents(ch.simType);
+
+      const optsBox = document.getElementById("ch-opts");
+      ch.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn" + (isSolved && idx === ch.correctIndex ? " correct" : "");
+        btn.textContent = optText;
+        btn.addEventListener("click", () => {
+          if (idx === ch.correctIndex) {
+            btn.classList.add("correct");
+            if (!state.solvedIds.includes(ch.id)) {
+              state.solvedIds.push(ch.id);
+              playTone("win");
+              triggerConfetti();
+              saveState();
+              openChapterDetail(ch);
+            }
+          } else {
+            btn.classList.add("wrong");
+            playTone("wrong");
+          }
+        });
+        optsBox.appendChild(btn);
+      });
+    }
+
+    // Quest 3: Dad's Secret Vault
     function renderVault() {
       const container = document.getElementById("vault-container");
       const starCount = state.solvedIds.length;
@@ -994,17 +1294,17 @@
         card.className = "vault-card" + (unlocked ? " unlocked" : "");
         card.innerHTML = `
           <div class="vault-header">
-            <strong style="font-family: 'Fredoka', sans-serif; font-size: 17px; color: var(--forest);">
+            <strong style="font-family: 'Fredoka', sans-serif; font-size: 16.5px; color: var(--forest);">
               ${unlocked ? "🔓" : "🔒"} ${item.title}
             </strong>
             <span class="lock-pill">${unlocked ? "UNLOCKED!" : `Need ${item.starsNeeded} ⭐`}</span>
           </div>
           ${
             unlocked
-              ? `<p style="font-size: 14px; line-height: 1.5; margin: 10px 0 0;">${item.note}</p>
+              ? `<p style="font-size: 13.5px; line-height: 1.5; margin: 10px 0 0;">${item.note}</p>
                  <div class="coupon-box">${item.coupon}</div>`
               : `<p style="font-size: 13px; color: var(--muted); margin: 8px 0 0;">
-                   Earn ${item.starsNeeded - starCount} more star(s) in Word Garden or Science Lab to open this chest!
+                   Earn ${item.starsNeeded - starCount} more star(s) in Word Garden or Science Chapters to open this chest!
                  </p>`
           }
         `;
@@ -1015,7 +1315,7 @@
     // Initialize App
     updateStarUI();
     renderStories();
-    renderScienceQuestions();
+    renderChapterGrid();
     renderVault();
   </script>
 </body>
